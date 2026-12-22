@@ -29,6 +29,13 @@ function init() {
     .querySelector("#prefs-navigation")
     ?.removeEventListener("select", init);
 
+  document
+    .querySelector(`#${config.addonRef}-enableReaderToolbarButton`)
+    ?.addEventListener("command", () => {
+      // @ts-ignore Plugin instance is not typed
+      Zotero[config.addonInstance]?.hooks.onShowRestartDialog();
+    });
+
   parsingContainer.addEventListener("input", (event) => {
     updatePreview();
   });
